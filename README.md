@@ -10,12 +10,13 @@
 
 ### 📊 Stats
 
-[![GitHub Stats](https://github-stats-extended.vercel.app/api?username=muhmol&rank_icon=github&show_icons=true&include_all_commits=true&theme=dark_github)](https://github-stats-extended.vercel.app/api?username=muhmol&rank_icon=github&show_icons=true&include_all_commits=true&theme=dark_github)
+[![GitHub Streak](https://github-readme-streak-stats.herokuapp.com/?user=muhmol&theme=dark&github&repocard&hide_border=true)](https://github.com/muhmol?tab=overview&from=2026-03-01&to=2026-03-31)
 
-[![GitHub Stats](https://github-stats-extended.vercel.app/api/pin?username=muhmol&repo=muhmol%2Fmuhmol&show_owner=true&disable_animations=false&theme=dark_github_repocard)](https://github.com/muhmol/muhmol)
+[![GitHub Stats](https://github-stats-extended.vercel.app/api?username=muhmol&rank_icon=github&show_icons=true&include_all_commits=true&theme=dark_github&hide_border=true)](https://github.com/muhmol?tab=overview&from=2026-03-01&to=2026-03-31)
 
-[![GitHub Stats](https://github-stats-extended.vercel.app/api/top-langs?username=muhmol&layout=compact&langs_count=6&theme=dark_github)](https://github-stats-extended.vercel.app/api/top-langs?username=muhmol&layout=compact&langs_count=6&theme=dark_github)
+[![GitHub Stats](https://github-stats-extended.vercel.app/api/top-langs?username=muhmol&layout=compact&langs_count=6&theme=dark_github&hide_border=true)](https://github.com/muhmol?tab=overview&from=2026-03-01&to=2026-03-31)
 
+[![GitHub Stats](https://github-stats-extended.vercel.app/api/pin?username=muhmol&repo=muhmol%2Fmuhmol&show_owner=true&disable_animations=false&theme=dark_github_repocard&hide_border=true)](https://github.com/muhmol/muhmol)
 
 ---
 
