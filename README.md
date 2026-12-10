@@ -10,7 +10,7 @@
 
 ### 📊 Stats
 
-[![GitHub Streak](https://github-readme-streak-stats.herokuapp.com/?user=muhmol&theme=dark&github&repocard&hide_border=true)](https://github.com/muhmol?tab=overview&from=2026-03-01&to=2026-03-31)
+[![GitHub Streak](https://github-readme-streak-stats.herokuapp.com/?user=muhmol&theme=github-dark-blue&hide_border=true)](https://github.com/muhmol?tab=overview&from=2026-03-01&to=2026-03-31)
 
 [![GitHub Stats](https://github-stats-extended.vercel.app/api?username=muhmol&rank_icon=github&show_icons=true&include_all_commits=true&theme=dark_github&hide_border=true)](https://github.com/muhmol?tab=overview&from=2026-03-01&to=2026-03-31)
 
