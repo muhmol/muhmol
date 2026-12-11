@@ -3,9 +3,13 @@
 ### 👨‍💻 About Me
 
 - 💻 I love to code
-- 🚀 Always learning new things
-- 🛠️ Interested in software development
 
+- 🚀 Always learning new things
+
+- 🌐 Passionate about the IT world
+
+- 🛠️ Interested in software development
+  
 ---
 
 ### 📊 Stats
