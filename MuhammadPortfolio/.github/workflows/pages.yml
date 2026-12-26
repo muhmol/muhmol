@@ -1,0 +1,56 @@
+# Renders the MVC home page to static HTML and publishes it to GitHub Pages.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - id: pages
+        uses: actions/configure-pages@v6
+      - name: Export the site as static files
+        env:
+          BASE: ${{ steps.pages.outputs.base_path }}
+        run: |
+          set -euo pipefail
+          dotnet publish MuhammadPortfolio.csproj -c Release -o publish
+          (cd publish && exec dotnet MuhammadPortfolio.dll --urls http://localhost:5000) &
+          APP=$!
+          mkdir _site
+          cp -r publish/wwwroot/. _site/
+          curl --fail --silent --show-error --retry 20 --retry-delay 1 --retry-connrefused http://localhost:5000/ -o _site/index.html
+          kill $APP
+          # Project sites live under /repository-name, so prefix root-relative links
+          sed -i -E "s#(href|src)=\"/#\1=\"${BASE}/#g" _site/index.html
+          # A static page has no server to check the anti-forgery token
+          sed -i -E 's#<input name="__RequestVerificationToken"[^>]*>##' _site/index.html
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
