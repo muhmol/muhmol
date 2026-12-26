@@ -1,0 +1,326 @@
+@{
+    ViewData["Title"] = "Software Engineering Portfolio";
+
+    // Contact details. Keep in sync with Views/Shared/_Layout.cshtml.
+    var gitHubUrl = "https://github.com/muhmol";
+    var linkedInUrl = "https://www.linkedin.com/in/your-profile"; // TODO
+    var emailAddress = "your.email@example.com";                  // TODO
+
+    // Skill status: "explored", "learning" or "interest". Edit so it stays honest.
+    var skillGroups = new[]
+    {
+        (Title: "Programming", Items: new[]
+        {
+            (Name: "Python", Status: "explored"), (Name: "C", Status: "explored"), (Name: "C++", Status: "explored"),
+            (Name: "Java", Status: "explored"), (Name: "JavaScript", Status: "explored")
+        }),
+        (Title: "Web development", Items: new[]
+        {
+            (Name: "HTML", Status: "explored"), (Name: "CSS", Status: "explored"), (Name: "React", Status: "explored"),
+            (Name: "Next.js", Status: "explored"), (Name: "ASP.NET Core", Status: "learning")
+        }),
+        (Title: "Development tools", Items: new[]
+        {
+            (Name: "Git", Status: "explored"), (Name: "GitHub", Status: "explored"), (Name: "Docker", Status: "learning"),
+            (Name: "Linux", Status: "learning"), (Name: "Visual Studio Code", Status: "explored")
+        }),
+        (Title: "Areas of interest", Items: new[]
+        {
+            (Name: "Backend engineering", Status: "interest"), (Name: "Software architecture", Status: "interest"),
+            (Name: "Databases", Status: "interest"), (Name: "Artificial intelligence", Status: "interest"),
+            (Name: "Machine learning", Status: "interest")
+        })
+    };
+    var statusLabels = new Dictionary<string, string>
+    {
+        ["explored"] = "Explored", ["learning"] = "Learning now", ["interest"] = "Interested in"
+    };
+
+    // Projects. Replace a placeholder by filling in its fields.
+    // Image: put a file in wwwroot/images and use "~/images/name.webp" (16:10 works best).
+    // Leave GitHub or Demo as null until the link exists.
+    var projects = new[]
+    {
+        (Title: "Project title", Summary: "A short description of the problem this project solves, what you built and what you learned.",
+         Stack: new[] { "Technology", "Technology", "Technology" }, Image: (string?)null, Art: "api", GitHub: (string?)null, Demo: (string?)null, IsPlaceholder: true),
+        (Title: "Project title", Summary: "Reserved for a project that is not finished yet.",
+         Stack: new[] { "Technology", "Technology" }, Image: (string?)null, Art: "data", GitHub: (string?)null, Demo: (string?)null, IsPlaceholder: true),
+        (Title: "Project title", Summary: "Reserved for a project that is not finished yet.",
+         Stack: new[] { "Technology", "Technology" }, Image: (string?)null, Art: "term", GitHub: (string?)null, Demo: (string?)null, IsPlaceholder: true)
+    };
+}
+
+<section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+        <div class="hero-copy">
+            <p class="status"><span class="status-dot" aria-hidden="true"></span>COMPUTER ENGINEERING STUDENT</p>
+            <h1 id="hero-title">
+                <span>Building things.</span>
+                <span>Understanding systems.</span>
+                <span>Creating what comes next.</span>
+            </h1>
+            <p class="lead">I'm Muhammad — a computer engineering student passionate about software engineering, backend development, and exploring how technology works.</p>
+            <div class="actions">
+                <a class="btn btn-primary" href="#work">Explore My Work</a>
+                <a class="btn btn-ghost" href="#contact">Get In Touch</a>
+            </div>
+        </div>
+
+        <figure class="system" data-system>
+            <svg viewBox="0 0 440 460" role="img" aria-label="Diagram of a software system as four stacked layers, with a request travelling from the interface down to the operating system">
+                @{
+                    var layers = new[] { (Key: "interface", Y: 40), (Key: "services", Y: 130), (Key: "data", Y: 220), (Key: "system", Y: 310) };
+                }
+                <path class="spine" d="M220 95V365" />
+                @* Drawn bottom-up so upper layers overlap lower ones. *@
+                @foreach (var layer in layers.Reverse())
+                {
+                    <g transform="translate(0 @layer.Y)">
+                        <g class="layer" data-layer="@layer.Key">
+                            <path class="side" d="M40 55 220 140 400 55V69L220 154 40 69Z" />
+                            <path class="face" d="M220 -30 400 55 220 140 40 55Z" />
+                            @switch (layer.Key)
+                            {
+                                case "interface":
+                                    <path class="detail" d="M160 39 220 11 300 49 240 77ZM180 58l60-28M148 58l48 23M130 67l48 23" />
+                                    break;
+                                case "services":
+                                    <path class="detail" d="M130 55 220 20 310 55 220 92ZM130 55h180M220 20v72" />
+                                    <g class="nodes"><circle cx="130" cy="55" r="6" /><circle cx="220" cy="20" r="6" /><circle cx="310" cy="55" r="6" /><circle cx="220" cy="92" r="6" /></g>
+                                    break;
+                                case "data":
+                                    <path class="detail" d="M120 55l100-47M148 68l100-47M176 81l100-47M204 94l100-47M148 42l84 40M192 21l84 40" />
+                                    break;
+                                default:
+                                    <path class="detail" d="M160 55 220 27l60 28-60 28ZM190 55l30-14 30 14-30 14Z" />
+                                    break;
+                            }
+                        </g>
+                    </g>
+                }
+                <circle class="packet" cx="220" cy="95" r="5" />
+            </svg>
+            <ul class="layer-key">
+                <li><button type="button" data-layer-key="interface" aria-pressed="false">Interface</button></li>
+                <li><button type="button" data-layer-key="services" aria-pressed="false">Services</button></li>
+                <li><button type="button" data-layer-key="data" aria-pressed="false">Data</button></li>
+                <li><button type="button" data-layer-key="system" aria-pressed="false">System</button></li>
+            </ul>
+            <figcaption><span aria-hidden="true">$ </span><span data-caption>A request passes through every layer.</span></figcaption>
+        </figure>
+    </div>
+    <a class="scroll-cue" href="#about"><span>Scroll</span><i aria-hidden="true"></i></a>
+</section>
+
+<section id="about" class="section" aria-labelledby="about-title">
+    <div class="wrap grid">
+        <p class="section-label">01 / ABOUT</p>
+        <div class="section-body" data-reveal>
+            <h2 id="about-title">Curiosity drives everything I build.</h2>
+            <div class="about-grid">
+                <div class="prose">
+                    <p class="large">I'm a computer engineering student from Iran, currently in the fifth semester of my bachelor's degree.</p>
+                    <p>I like to understand how software works underneath, not only how to use it, and then turn that understanding into practical applications.</p>
+                    <p>Right now my attention goes to software architecture, backend engineering and artificial intelligence. There is always a next thing to learn, and that is most of the appeal.</p>
+                </div>
+                <ol class="timeline">
+                    <li><span class="when">2024</span>Started computer engineering studies</li>
+                    <li class="now"><span class="when">Now</span>Studying in semester five</li>
+                    <li><span class="when">Ongoing</span>Exploring professional software engineering</li>
+                    <li><span class="when">Ahead</span>Working toward international career opportunities</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="technology" class="section section-alt" aria-labelledby="technology-title">
+    <div class="wrap grid">
+        <p class="section-label">02 / TECHNOLOGY</p>
+        <div class="section-body" data-reveal>
+            <h2 id="technology-title">Tools I explore. Systems I want to master.</h2>
+            <ul class="legend" aria-label="What the markers mean">
+                @foreach (var s in statusLabels)
+                {
+                    <li><i class="mark mark-@s.Key" aria-hidden="true"></i>@s.Value</li>
+                }
+            </ul>
+            <p class="muted note">These markers describe familiarity and direction, not expert-level proficiency.</p>
+            <div class="skill-grid">
+                @foreach (var group in skillGroups)
+                {
+                    <article class="skill-card">
+                        <h3>@group.Title</h3>
+                        <ul>
+                            @foreach (var item in group.Items)
+                            {
+                                <li>
+                                    <i class="mark mark-@item.Status" aria-hidden="true"></i>
+                                    <span>@item.Name</span>
+                                    <small>@statusLabels[item.Status]</small>
+                                </li>
+                            }
+                        </ul>
+                    </article>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="work" class="section" aria-labelledby="work-title">
+    <div class="wrap grid">
+        <p class="section-label">03 / SELECTED WORK</p>
+        <div class="section-body">
+            <h2 id="work-title">Learning by building.</h2>
+            <div class="projects">
+                @foreach (var p in projects)
+                {
+                    <article class="project" data-reveal>
+                        <div class="preview">
+                            @if (p.Image is not null)
+                            {
+                                <img src="@Url.Content(p.Image)" alt="Screenshot of @p.Title" loading="lazy" />
+                            }
+                            else
+                            {
+                                <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                                    @switch (p.Art)
+                                    {
+                                        case "api":
+                                            <path class="art-line" d="M170 200H270M370 200H420V110H470M420 200H470M420 200V290H470" />
+                                            <path class="art-box" d="M70 165h100v70H70zM270 150h100v100H270zM470 80h100v60H470zM470 170h100v60H470zM470 260h100v60H470z" />
+                                            <path class="art-accent" d="M295 185h50M295 200h35M295 215h44" />
+                                            break;
+                                        case "data":
+                                            <path class="art-box" d="M110 90h170v200H110zM360 130h170v180H360z" />
+                                            <path class="art-line" d="M110 130h170M110 170h170M110 210h170M110 250h170M360 170h170M360 215h170M360 260h170" />
+                                            <path class="art-accent" d="M280 150h40v42h40" />
+                                            break;
+                                        default:
+                                            <path class="art-box" d="M90 70h460v270H90z" />
+                                            <path class="art-line" d="M90 110h460M125 150h210M125 180h300M125 210h160M125 240h260" />
+                                            <path class="art-accent" d="M125 285h14M155 285h60" />
+                                            break;
+                                    }
+                                </svg>
+                            }
+                            @if (p.IsPlaceholder)
+                            {
+                                <span class="badge">Placeholder</span>
+                            }
+                        </div>
+                        <div class="project-info">
+                            <h3>@p.Title</h3>
+                            <p>@p.Summary</p>
+                            <ul class="stack" aria-label="Technology stack">
+                                @foreach (var tech in p.Stack)
+                                {
+                                    <li>@tech</li>
+                                }
+                            </ul>
+                            <div class="project-links">
+                                @if (p.GitHub is not null)
+                                {
+                                    <a href="@p.GitHub" target="_blank" rel="noopener noreferrer">GitHub</a>
+                                }
+                                else
+                                {
+                                    <span class="unavailable">GitHub: coming soon</span>
+                                }
+                                @if (p.Demo is not null)
+                                {
+                                    <a href="@p.Demo" target="_blank" rel="noopener noreferrer">Live demo</a>
+                                }
+                                else
+                                {
+                                    <span class="unavailable">Live demo: coming soon</span>
+                                }
+                            </div>
+                        </div>
+                    </article>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="learning" class="section section-alt" aria-labelledby="learning-title">
+    <div class="wrap grid">
+        <p class="section-label">04 / CURRENTLY EXPLORING</p>
+        <div class="section-body" data-reveal>
+            <h2 id="learning-title">Always learning. Always building.</h2>
+            <dl class="learning">
+                <div><dt>ASP.NET Core and C#</dt><dd>How a request becomes a response, and how MVC keeps the parts of an application apart.</dd></div>
+                <div><dt>Backend architecture</dt><dd>Where logic belongs, and what keeps a codebase easy to change as it grows.</dd></div>
+                <div><dt>Database design</dt><dd>Modelling data so that it stays consistent and is practical to query.</dd></div>
+                <div><dt>Software engineering fundamentals</dt><dd>The ideas that outlast any particular framework: structure, testing and clear code.</dd></div>
+                <div><dt>Docker and Linux</dt><dd>What my code runs on, and how to make it run the same way somewhere else.</dd></div>
+                <div><dt>Artificial intelligence integration</dt><dd>How AI features can fit into real applications in a useful way.</dd></div>
+            </dl>
+        </div>
+    </div>
+</section>
+
+<section id="journey" class="section" aria-labelledby="journey-title">
+    <div class="wrap grid">
+        <p class="section-label">05 / THE JOURNEY</p>
+        <div class="section-body" data-reveal>
+            <h2 id="journey-title">Where I am, and where I'm heading.</h2>
+            <div class="journey-grid">
+                <div class="education">
+                    <h3>Education</h3>
+                    <p class="large">Bachelor's degree in Computer Engineering</p>
+                    <p class="muted">National University of Skills, Iran</p>
+                    <div class="semesters" role="img" aria-label="Currently in semester five of eight">
+                        @for (var i = 1; i <= 8; i++)
+                        {
+                            <span class="@(i < 5 ? "done" : i == 5 ? "current" : "")">@i</span>
+                        }
+                    </div>
+                    <p class="muted">Currently in semester five of eight</p>
+                </div>
+                <div>
+                    <h3>Ambitions I'm working toward</h3>
+                    <ul class="goals">
+                        <li>Become a capable software engineer</li>
+                        <li>Build real-world applications</li>
+                        <li>Develop a strong engineering portfolio</li>
+                        <li>Gain professional experience</li>
+                        <li>Explore international opportunities, particularly in Germany</li>
+                        <li>Continue my academic education</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="section section-alt contact" aria-labelledby="contact-title">
+    <div class="wrap grid">
+        <p class="section-label">06 / LET'S CONNECT</p>
+        <div class="section-body" data-reveal>
+            <h2 id="contact-title"><span>Have an interesting idea?</span> <span>Let's build something.</span></h2>
+            <div class="contact-grid">
+                <ul class="contact-links">
+                    <li><a href="@gitHubUrl" target="_blank" rel="noopener noreferrer"><span>GitHub</span><small>@gitHubUrl.Replace("https://", "")</small></a></li>
+                    <li><a href="@linkedInUrl" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><small>@linkedInUrl.Replace("https://www.", "")</small></a></li>
+                    <li><a href="mailto:@emailAddress"><span>Email</span><small>@emailAddress</small></a></li>
+                </ul>
+
+                @* No backend yet: site.js blocks submission and says so. See README to connect it. *@
+                <form class="contact-form" method="post" data-contact-form data-connected="false">
+                    <label for="Name">Name</label>
+                    <input id="Name" name="Name" type="text" autocomplete="name" maxlength="100" required />
+                    <label for="Email">Email</label>
+                    <input id="Email" name="Email" type="email" autocomplete="email" maxlength="200" required />
+                    <label for="Message">Message</label>
+                    <textarea id="Message" name="Message" rows="5" maxlength="4000" required></textarea>
+                    <p class="muted note">This form isn't connected yet, so messages are not sent. Please use the email link for now.</p>
+                    <button class="btn btn-primary" type="submit" disabled>Send Message</button>
+                    <p class="form-result" role="status" data-form-result></p>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,42 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+[Pp]ublish/
+artifacts/
+*.log
+
+# Visual Studio, Rider and VS Code
+.vs/
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Test results and coverage
+TestResults/
+coverage/
+*.coverage
+*.trx
+
+# Publish profiles (can contain server details)
+*.pubxml
+*.pubxml.user
+*.publishsettings
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+appsettings.*.Local.json
+secrets.json
+*.pfx
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
