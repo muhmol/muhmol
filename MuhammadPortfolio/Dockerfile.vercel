@@ -1,0 +1,12 @@
+# Build the app with the .NET 10 SDK
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+WORKDIR /src
+COPY . .
+RUN dotnet publish MuhammadPortfolio.csproj -c Release -o /app /p:UseAppHost=false
+
+# Run it on the smaller ASP.NET Core runtime image
+FROM mcr.microsoft.com/dotnet/aspnet:10.0
+WORKDIR /app
+COPY --from=build /app .
+# Vercel sends requests to $PORT (80 if not set)
+CMD ["sh", "-c", "ASPNETCORE_HTTP_PORTS=${PORT:-80} exec dotnet MuhammadPortfolio.dll"]
